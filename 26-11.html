@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        h1{
+            color: coral;
+        }
+    #show_btn{
+            height: 50px;
+            width:300px;
+            background-color: blue;
+            color: rgb(202, 236, 11);
+            border-radius: 20%;
+            
+    }
+    #output_container{
+        display:flex;
+    }
+    .card {
+     width: 250px;
+     padding: 10px;
+     margin: 10px;
+     border: 2px solid rgb(249, 78, 78);
+     border-radius: 10px;
+     background-color: #eeee6e;
+     /* color: red; */
+}
+    </style>
+
+</head>
+
+<body>
+    <h1>STUDENT DETAILS</h1>
+    <button id="show_btn">show students</button>
+    <div id="output_container"></div>
+    <script>
+       let students=[
+        {
+            name:"Akanksha",
+            age:22,
+            marks:97,
+            skills:["HTML","CSS"],
+            address:{
+                city:"hyderabad",
+                pincode:500008
+            }
+        },
+        {
+            name:"Navyatha",
+            age:30,
+            marks:60,
+            skills:["HTML","CSS"],
+            address:{
+                city:"pakisthan",
+                pincode:500008
+            }
+        },
+
+        {
+            name:"Rachana",
+            age:50,
+            marks:97,
+            skills:["HTML","CSS"],
+            address:{
+                city:"kashmir",
+                pincode:500008
+            }
+        }
+       ]
+        document.getElementById("show_btn").onclick=function(){
+            let output=document.getElementById("output_container")
+            output.innerHTML=""
+            
+            for(let stu of students){
+                output.innerHTML+=`
+                <div class="card">
+                    <h3>${stu.name}</h3>
+                    <p>Age: ${stu.age}</p>
+                    <p>Marks: ${stu.marks}</p>
+
+                    <p>Skills:</p>
+                    <ul>
+                        ${stu.skills}
+                    </ul>
+
+                    <p>Address: ${stu.address.city}, ${stu.address.pincode}</p>
+                </div>`;
+            }
+        }
+          
+    </script>
+</body>
+</html>
